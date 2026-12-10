@@ -367,6 +367,15 @@ body[data-tab="buddy"]{--bg:var(--bud-bg);--ac:var(--bud-ac);--soft:var(--bud-so
 .bd-act:hover{background:var(--bud-soft);transform:translateY(-2px)}.bd-act:active{transform:scale(.97)}
 .bd-act[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 .bd-note{text-align:center}
+.bd-wear{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--bud-soft);border-radius:16px;padding:10px 14px;cursor:pointer;text-align:left;color:var(--ink)}
+.bd-wear:hover{border-color:var(--bud-ac)}.bd-wear img{width:46px;height:46px;object-fit:contain}
+.bd-wear span{flex:1;display:grid}.bd-wear b{font-size:15px;color:var(--bud-ac)}.bd-wear small{font-size:12.5px;color:var(--ink2)}.bd-wear i{font-style:normal;font-size:22px;color:var(--bud-ac)}
+.wardrobe{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.wcard{position:relative;border:2px solid var(--line);background:var(--glass-strong);border-radius:18px;padding:14px;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--ink)}
+.wcard img{height:120px;width:auto;max-width:100%;object-fit:contain}.wcard b{font-size:15px}.wcard small{font-size:12px;color:var(--ink3);text-align:center}
+.wcard[aria-pressed="true"]{border-color:var(--bud-ac);background:var(--bud-soft)}
+.wcard em{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--bud-ac);border-radius:999px;padding:2px 8px}
+.wcard:hover{border-color:var(--bud-ac)}
 @media (prefers-reduced-motion:reduce){.bd-breath,.bd-sway,.bd-shadow{animation:none!important}}
 .pinmail{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px;justify-items:start}
 .pinmail .link{font-size:12px;color:var(--ink3);font-weight:600}
@@ -424,7 +433,7 @@ pre.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(
     <button data-go="cli">설계 클리닉</button>
   </div>
   <span class="uchip" id="uchip" hidden></span>
-  <button class="buddyBtn" id="buddyBtn" type="button" data-go="buddy" hidden><img src="img/buddy/cos_wave.webp" alt="">버디 케어</button>
+  <button class="buddyBtn" id="buddyBtn" type="button" data-go="buddy" hidden><img src="img/buddy/base_wave.webp" alt="">버디 케어</button>
 </nav>
 
 <main>
@@ -600,7 +609,7 @@ pre.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(
       <div class="bd-sky" aria-hidden="true"></div>
       <div class="bd-say" id="bdSay" role="status">안녕! 오늘도 탐구하러 왔구나?</div>
       <button class="bd-pet" id="bdPet" type="button" aria-label="버디 쓰다듬기">
-        <span class="bd-sway"><span class="bd-breath"><span class="bd-body"><img id="bdImg" src="img/buddy/cos_front.webp" alt="궁수 옷을 입은 강아지 버디" draggable="false"></span></span></span>
+        <span class="bd-sway"><span class="bd-breath"><span class="bd-body"><img id="bdImg" src="img/buddy/base_front.webp" alt="강아지 버디" draggable="false"></span></span></span>
       </button>
       <div class="bd-shadow" aria-hidden="true"></div>
       <div class="bd-fx" id="bdFx" aria-hidden="true"></div>
@@ -609,6 +618,7 @@ pre.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(
       <div class="panel glass bd-card">
         <div class="row"><div class="grow"><span class="eyebrow">친밀도</span><h3 class="bd-lv">Lv.<b id="bdLv">1</b> <small id="bdLvName">새로 만난 친구</small></h3></div>
           <button class="link" type="button" id="bdRename">이름 바꾸기</button></div>
+        <button class="bd-wear" type="button" id="bdWear"><img id="bdWearImg" src="img/buddy/cos_front.webp" alt=""><span><b>옷 입히기</b><small id="bdWearNow">지금: 기본 (옷 없음)</small></span><i aria-hidden="true">›</i></button>
         <div class="bd-xp"><i id="bdXp"></i></div><p class="caption" id="bdXpText"></p>
         <div class="bd-stats">
           <div class="bd-stat" data-k="full"><span>배부름</span><div class="bd-bar"><i></i></div><b>0</b></div>
@@ -1803,24 +1813,38 @@ $('#admAdd').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+
   LIB.custom=(LIB.custom||[]).concat(exp);LIB.approved[exp.id]=true;saveLib();e.target.reset();admCat=exp.cat;renderAdmin();toast('실험을 추가하고 공개했습니다')});
 
 /* ---------- 버디 케어 ---------- */
-const BD_IMG={idle:'cos_front',wave:'cos_wave',cheer:'cos_cheer',aim:'cos_aim',feed:'chew',bath:'happy2',play:'wall',toy:'toy',rest:'cushion'};
+/* 옷차림별 그림. dirty: 청결 단계(1: 35~70, 2: 35 미만)에 쓸 그림 */
+const OUTFITS={
+  none:{name:'기본 (옷 없음)',thumb:'base_front',desc:'노란 손수건만 두른 뽀송한 버디',
+    clean:{idle:'base_front',wave:'base_wave',cheer:'happy2',bath:'happy2'},
+    dirty:{idle:'idle',wave:'idle',cheer:'bath',bath:'bath'},
+    acts:['wave','toy','rest']},
+  archer:{name:'궁수 인형옷',thumb:'cos_front',desc:'카우보이 모자, 망토, 활과 화살통',
+    clean:{idle:'cos_front',wave:'cos_wave',cheer:'cos_cheer',aim:'cos_aim',bath:'happy2'},
+    dirty:{idle:'wave',wave:'wave',cheer:'cheer',aim:'aim',bath:'bath'},
+    acts:['aim','wave','rest']}
+};
+const BD_IMG={feed:'chew',play:'wall',toy:'toy',rest:'cushion'};
 Object.values(BD_IMG).forEach(n=>{const i=new Image();i.src='img/buddy/'+n+'.webp'});
 const BD_RATE={full:6,clean:10,joy:5};          // 몇 분마다 1씩 줄어드는지
 const BD_LV=['새로 만난 친구','친해지는 중','단짝 친구','탐구 파트너','전설의 궁수 버디'];
 let BD=null,bdBusy=false,bdIdleT=0,bdPetAt=0;
-const bdDefault=()=>({name:'버디',full:70,clean:70,joy:70,xp:0,at:Date.now()});
+const bdDefault=()=>({outfit:'none',name:'버디',full:70,clean:85,joy:70,xp:0,at:Date.now()});
 function bdLoad(){BD=Object.assign(bdDefault(),store.get(ck('buddy'),{}));const mins=(Date.now()-BD.at)/60000;
   for(const k in BD_RATE)BD[k]=Math.max(0,BD[k]-mins/BD_RATE[k]);BD.at=Date.now();bdSave()}
 function bdSave(){BD.at=Date.now();store.set(ck('buddy'),BD)}
 const clamp=v=>Math.max(0,Math.min(100,v));
-function bdRender(){if(!BD)return;bdDirtApply();$('#bdName').textContent=BD.name;
+function bdRender(){if(!BD)return;bdDirtApply();const o=bdOutfit();$('#bdWearNow').textContent='지금: '+o.name;$('#bdImg').alt=BD.outfit==='archer'?'궁수 옷을 입은 강아지 버디':'강아지 버디';$('#bdName').textContent=BD.name;
   $$('.bd-stat').forEach(el=>{const v=Math.round(BD[el.dataset.k]);$('i',el).style.width=v+'%';$('b',el).textContent=v;el.classList.toggle('low',v<30)});
   const lv=Math.floor(BD.xp/60)+1,into=BD.xp%60;$('#bdLv').textContent=lv;$('#bdLvName').textContent=BD_LV[Math.min(lv-1,BD_LV.length-1)];
   $('#bdXp').style.width=(into/60*100)+'%';$('#bdXpText').textContent=`다음 단계까지 ${60-into}점 · 돌봐 주거나 쓰다듬으면 올라가요`}
-const DIRTY_KEYS={idle:'idle',wave:'wave',aim:'aim',cheer:'cheer',bath:'bath'};let bdPose='idle';
+let bdPose='idle';
+const bdOutfit=()=>OUTFITS[(BD&&BD.outfit)||'none']||OUTFITS.none;
 function bdLevel(){if(!BD)return 0;const c=Math.round(BD.clean);return c<35?2:(c<=70?1:0)}
-[1,2].forEach(l=>Object.values(DIRTY_KEYS).forEach(k=>{const i=new Image();i.src=`img/buddy/d${l}_${k}.webp`}));
-function bdSrc(key,lv){lv=lv==null?bdLevel():lv;return lv&&DIRTY_KEYS[key]?`img/buddy/d${lv}_${DIRTY_KEYS[key]}.webp`:'img/buddy/'+BD_IMG[key]+'.webp'}
+[1,2].forEach(l=>['idle','wave','aim','cheer','bath'].forEach(k=>{const i=new Image();i.src=`img/buddy/d${l}_${k}.webp`}));
+Object.values(OUTFITS).forEach(o=>Object.values(o.clean).forEach(n=>{const i=new Image();i.src='img/buddy/'+n+'.webp'}));
+function bdSrc(key,lv){lv=lv==null?bdLevel():lv;const o=bdOutfit();if(BD_IMG[key])return'img/buddy/'+BD_IMG[key]+'.webp';
+  if(!o.clean[key])key='idle';return lv&&o.dirty[key]?`img/buddy/d${lv}_${o.dirty[key]}.webp`:'img/buddy/'+o.clean[key]+'.webp'}
 function bdDirtApply(){if(!BD)return;const c=Math.round(BD.clean);
   try{localStorage.setItem('ytlab:petdirt',String(c))}catch{}
   if(window.petCursorDirt)window.petCursorDirt(c);
@@ -1840,7 +1864,9 @@ function bdMood(){const low=['full','clean','joy'].filter(k=>BD[k]<30);
   if(low.includes('full'))return'배가 꼬르륵… 개껌 하나만 줄래?';if(low.includes('clean'))return'몸이 너무 꼬질꼬질해… 목욕하고 싶어!';if(BD.clean<35)return'너무 꼬질꼬질해서 털이 엉켰어… 목욕 시켜 줘!';if(BD.clean<=70)return'어디서 묻었지? 얼룩이 생겼어. 씻겨 줄래?';if(low.includes('joy'))return'심심해… 담벼락 타러 가자!';
   return['오늘 실험은 어땠어? 같이 추론해 보자!','변인 통제, 잊지 않았지?','활 연습 중이야. 가설도 과녁처럼 정확하게!','네가 와서 기분 좋아!','나를 눌러서 쓰다듬어 줘'][Math.floor(Math.random()*5)]}
 function bdIdleLoop(){clearTimeout(bdIdleT);bdIdleT=setTimeout(()=>{if(currentTab!=='buddy')return;if(!bdBusy){const r=Math.random();
-    if(r<.3){bdImg('aim');bdSay('활 쏘기 연습! 과녁 한가운데…');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2200)}
+    const acts=bdOutfit().acts;
+    if(r<.3&&acts.includes('aim')){bdImg('aim');bdSay('활 쏘기 연습! 과녁 한가운데…');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2200)}
+    else if(r<.3&&acts.includes('toy')){bdImg('toy');bdSay('물고기 인형 앙앙!');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2200)}
     else if(r<.5){bdImg('wave');setTimeout(()=>{if(!bdBusy)bdImg('idle')},1600)}
     else if(r<.7&&['full','clean','joy'].every(k=>BD[k]>=80)){bdImg('rest');bdSay('배부르고 깨끗하고… 방석에서 쉬어야지');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2600)}
     else bdSay(bdMood())}
@@ -1865,6 +1891,13 @@ $$('.bd-act').forEach(b=>b.onclick=()=>bdAct(b.dataset.act));
 $('#bdPet').onclick=()=>{if(bdBusy||!BD)return;fx('heart',3);bdStage('hop',500);
   if(Date.now()-bdPetAt>2500){bdPetAt=Date.now();BD.xp+=1;BD.joy=clamp(BD.joy+2);bdSave();bdRender()}
   bdImg('wave');bdSay(['헤헤, 간지러워!','더 쓰다듬어 줘~','기분 최고야!','멍!'][Math.floor(Math.random()*4)]);setTimeout(()=>{if(!bdBusy)bdImg('idle')},1200)};
+$('#bdWear').onclick=()=>{if(!BD||bdBusy)return;
+  modal(`<h3>옷 입히기</h3><p class="sub">고른 옷은 버디 케어 화면의 모든 모습에 적용됩니다. 목욕할 때는 잠깐 벗어요.</p>
+  <div class="wardrobe">${Object.entries(OUTFITS).map(([k,o])=>`<button type="button" class="wcard" data-outfit="${k}" aria-pressed="${BD.outfit===k}"><img src="img/buddy/${o.thumb}.webp" alt=""><b>${o.name}</b><small>${o.desc}</small>${BD.outfit===k?'<em>입는 중</em>':''}</button>`).join('')}</div>
+  <div class="row"><button class="btn quiet" data-close>닫기</button></div>`,(sc,close)=>{
+    $$('[data-outfit]',sc).forEach(b=>b.onclick=()=>{const k=b.dataset.outfit;close();if(k===BD.outfit)return;
+      BD.outfit=k;bdSave();bdRender();bdStage('hop wiggle',1400);fx('heart',5);bdImg(k==='none'?'wave':'cheer');
+      bdSay(k==='none'?'옷을 벗었어! 가볍고 시원해~':'짠! 궁수 버디 출동!');setTimeout(()=>{if(!bdBusy)bdImg('idle')},1600)})})};
 $('#bdRename').onclick=()=>{if(!BD)return;modal(`<h3>버디 이름 바꾸기</h3><form id="bnForm" class="row"><input class="input grow" id="bnIn" maxlength="10" value="${esc(BD.name)}" aria-label="버디 이름"><button class="btn">저장</button></form>`,(sc,close)=>{const i=$('#bnIn');i.select();
   $('#bnForm').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;BD.name=v;bdSave();bdRender();close();bdSay(`좋아, 이제 내 이름은 ${v}야!`)}})};
 setInterval(()=>{if(USER&&!USER._incomplete&&BD&&!bdBusy){bdLoad();if(currentTab==='buddy')bdRender();else bdDirtApply()}},60000);
