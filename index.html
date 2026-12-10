@@ -10,7 +10,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="cursor-pet.js" defer></script>
 <style>
 /* Layout: 서리 유리 상단 내비 + 여백 중심 단일 컬럼(최대 1080px), 탭마다 파스텔 배경과 강조색이 바뀜 */
 :root{
@@ -21,7 +20,6 @@
   --lib-bg:#F0F4FF;  --lib-ac:#3767D6;  --lib-soft:#D9E4FF;
   --ana-bg:#F0FDF4;  --ana-ac:#13895A;  --ana-soft:#CFF3DE;
   --cli-bg:#F5F3FF;  --cli-ac:#6B4FD6;  --cli-soft:#E3DBFF;
-  --bud-bg:#FFF5EA; --bud-ac:#B8642A; --bud-soft:#FFE1C2;
   --c2:#D97B3F; --ok:#1F9D63; --warn:#C48A0A; --bad:#D6453B;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
   --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -35,7 +33,6 @@
   --lib-bg:#0C1122;  --lib-ac:#8FAEFF;  --lib-soft:#1C2850;
   --ana-bg:#0A1611;  --ana-ac:#5ED59A;  --ana-soft:#15382A;
   --cli-bg:#110E20;  --cli-ac:#B3A0FF;  --cli-soft:#2B2350;
-  --bud-bg:#17110B; --bud-ac:#F0A867; --bud-soft:#3A2817;
   --c2:#F0A06A; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --ink:#F2F3F7; --ink2:#B4B8C6; --ink3:#868A99; --line:rgba(255,255,255,.09);
@@ -45,7 +42,6 @@
   --lib-bg:#0C1122;  --lib-ac:#8FAEFF;  --lib-soft:#1C2850;
   --ana-bg:#0A1611;  --ana-ac:#5ED59A;  --ana-soft:#15382A;
   --cli-bg:#110E20;  --cli-ac:#B3A0FF;  --cli-soft:#2B2350;
-  --bud-bg:#17110B; --bud-ac:#F0A867; --bud-soft:#3A2817;
   --c2:#F0A06A; color-scheme:dark;}
 
 body{--bg:var(--home-bg);--ac:var(--home-ac);--soft:var(--home-soft)}
@@ -310,73 +306,6 @@ details.snap pre{white-space:pre-wrap;font-family:var(--font);font-size:13px;col
 @keyframes fade{from{opacity:0}}
 .modal{width:min(560px,100%);max-height:86vh;overflow-y:auto;border-radius:26px;padding:28px;display:grid;gap:16px;background:var(--glass-strong)}
 .modal h3{font-size:20px}
-/* 버디 케어 */
-.buddyBtn{position:absolute;right:14px;top:calc(100% + 8px);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--glass-line);border-radius:999px;padding:6px 13px 6px 9px;font-size:13px;font-weight:700;color:var(--bud-ac);background:var(--glass-strong);box-shadow:0 6px 18px -8px var(--shadow);cursor:pointer;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.buddyBtn:hover{background:var(--bud-soft)}.buddyBtn[aria-current="true"]{background:var(--bud-ac);color:var(--bg);border-color:transparent}
-.buddyBtn img{width:22px;height:22px;object-fit:contain;margin:-3px 0}
-body[data-tab="buddy"]{--bg:var(--bud-bg);--ac:var(--bud-ac);--soft:var(--bud-soft)}
-.bd-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
-@media (max-width:860px){.bd-layout{grid-template-columns:1fr}}
-.bd-stage{position:relative;border-radius:30px;min-height:460px;overflow:hidden;display:grid;place-items:end center;padding-bottom:46px}
-.bd-sky{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 110%,var(--bud-soft) 0 45%,transparent 46%),radial-gradient(60% 50% at 80% 0%,color-mix(in srgb,var(--bud-ac) 14%,transparent),transparent 70%)}
-.bd-pet{position:relative;z-index:2;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.bd-pet img{display:block;height:300px;width:auto;max-width:min(92vw,520px);object-fit:contain;user-select:none;transition:opacity .18s}
-.bd-pet img.swap{opacity:0}
-.bd-body{position:relative;display:block}
-
-.bd-breath{display:block;transform-origin:50% 100%;animation:bdBreath 3.4s ease-in-out infinite}
-.bd-sway{display:block;transform-origin:50% 100%;animation:bdSway 7.3s ease-in-out infinite}
-.bd-shadow{position:absolute;z-index:1;bottom:36px;left:50%;width:210px;height:22px;margin-left:-105px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.22),transparent);animation:bdShadow 3.4s ease-in-out infinite}
-@keyframes bdBreath{0%,100%{transform:scale(1,1) translateY(0)}45%{transform:scale(.992,1.018) translateY(-1px)}60%{transform:scale(.994,1.016) translateY(-1px)}}
-@keyframes bdSway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
-@keyframes bdShadow{0%,100%{transform:scaleX(1);opacity:1}45%{transform:scaleX(.96);opacity:.85}}
-.bd-stage.busy .bd-breath{animation-duration:1.1s}
-.bd-stage.hop .bd-breath{animation:bdHop .5s cubic-bezier(.3,1.5,.5,1)}
-@keyframes bdHop{0%{transform:translateY(0)}40%{transform:translateY(-16px) scale(1.03,.98)}100%{transform:translateY(0)}}
-.bd-stage.wiggle .bd-sway{animation:bdWiggle .45s ease-in-out 3}
-@keyframes bdWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.bd-stage.climb .bd-breath{animation:bdClimb .9s ease-in-out infinite alternate}
-@keyframes bdClimb{from{transform:translateY(0)}to{transform:translateY(-10px)}}
-.bd-say{position:absolute;z-index:3;top:22px;left:50%;transform:translateX(-50%);max-width:min(86%,380px);background:var(--glass-strong);border:1px solid var(--line);border-radius:18px;padding:10px 16px;font-size:14.5px;font-weight:600;text-align:center;box-shadow:0 8px 22px -12px var(--shadow);animation:bdPop .3s ease}
-.bd-say::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;margin-left:-7px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-@keyframes bdPop{from{transform:translateX(-50%) scale(.9);opacity:.3}}
-.bd-fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.bd-fx i{position:absolute;display:block}
-.fx-heart{width:18px;height:18px;color:#FF7FA0;animation:fxUp 1.4s ease-out forwards}
-.fx-heart::before{content:"♥";font-style:normal;font-size:20px;line-height:1}
-.fx-bub{border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(190,225,255,.75) 40%,rgba(120,180,240,.35) 70%,rgba(255,255,255,.2));border:1px solid rgba(255,255,255,.8);animation:fxBub 2.2s ease-in forwards}
-.fx-crumb{width:7px;height:5px;border-radius:2px;background:#C98A4B;animation:fxCrumb 1s ease-in forwards}
-.fx-word{font-weight:800;font-size:20px;color:var(--bud-ac);font-style:normal;animation:fxUp 1.2s ease-out forwards;text-shadow:0 2px 0 var(--glass-strong)}
-@keyframes fxUp{from{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1;transform:translateY(-14px) scale(1)}to{transform:translateY(-90px) scale(1.05);opacity:0}}
-@keyframes fxBub{from{transform:translateY(20px) scale(.4);opacity:0}15%{opacity:1}to{transform:translateY(-260px) translateX(var(--dx,0)) scale(1.1);opacity:0}}
-@keyframes fxCrumb{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx,0),70px) rotate(200deg);opacity:0}}
-.bd-side{display:grid;gap:16px;min-width:0}
-.bd-lv{font-size:20px}.bd-lv small{font-size:13px;color:var(--ink2);font-weight:600;margin-left:4px}
-.bd-xp{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bd-xp i{display:block;height:100%;background:linear-gradient(90deg,#FF9DB6,var(--bud-ac));border-radius:9px;transition:width .5s}
-.bd-stats{display:grid;gap:10px;margin-top:4px}
-.bd-stat{display:grid;grid-template-columns:52px 1fr 30px;gap:10px;align-items:center;font-size:13.5px;font-weight:650}
-.bd-stat b{text-align:right;font-variant-numeric:tabular-nums}
-.bd-bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}
-.bd-bar i{display:block;height:100%;border-radius:9px;transition:width .6s cubic-bezier(.3,1.2,.5,1)}
-.bd-stat[data-k="full"] i{background:#F2A65A}.bd-stat[data-k="clean"] i{background:#5AA9F2}.bd-stat[data-k="joy"] i{background:#F27BA0}
-.bd-stat.low b{color:var(--bad)}
-.bd-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media (max-width:480px){.bd-act{padding:12px 4px}.bd-act small{display:none}.bd-act b{font-size:14px}}
-.bd-act{border:1px solid var(--glass-line);background:var(--glass-strong);border-radius:20px;padding:16px 10px 14px;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--ink);box-shadow:0 10px 24px -16px var(--shadow);transition:transform .15s,background .2s}
-.bd-act svg{color:var(--bud-ac)}.bd-act b{font-size:15px}.bd-act small{font-size:11.5px;color:var(--ink3);text-align:center}
-.bd-act:hover{background:var(--bud-soft);transform:translateY(-2px)}.bd-act:active{transform:scale(.97)}
-.bd-act[disabled]{opacity:.5;cursor:not-allowed;transform:none}
-.bd-note{text-align:center}
-.bd-wear{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--bud-soft);border-radius:16px;padding:10px 14px;cursor:pointer;text-align:left;color:var(--ink)}
-.bd-wear:hover{border-color:var(--bud-ac)}.bd-wear img{width:46px;height:46px;object-fit:contain}
-.bd-wear span{flex:1;display:grid}.bd-wear b{font-size:15px;color:var(--bud-ac)}.bd-wear small{font-size:12.5px;color:var(--ink2)}.bd-wear i{font-style:normal;font-size:22px;color:var(--bud-ac)}
-.wardrobe{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.wcard{position:relative;border:2px solid var(--line);background:var(--glass-strong);border-radius:18px;padding:14px;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--ink)}
-.wcard img{height:120px;width:auto;max-width:100%;object-fit:contain}.wcard b{font-size:15px}.wcard small{font-size:12px;color:var(--ink3);text-align:center}
-.wcard[aria-pressed="true"]{border-color:var(--bud-ac);background:var(--bud-soft)}
-.wcard em{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--bud-ac);border-radius:999px;padding:2px 8px}
-.wcard:hover{border-color:var(--bud-ac)}
-@media (prefers-reduced-motion:reduce){.bd-breath,.bd-sway,.bd-shadow{animation:none!important}}
 .pinmail{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px;justify-items:start}
 .pinmail .link{font-size:12px;color:var(--ink3);font-weight:600}
 .pinmail form{width:100%}.pinmail .input{padding:8px 11px;font-size:13.5px}
@@ -433,7 +362,6 @@ pre.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(
     <button data-go="cli">설계 클리닉</button>
   </div>
   <span class="uchip" id="uchip" hidden></span>
-  <button class="buddyBtn" id="buddyBtn" type="button" data-go="buddy" hidden><img src="img/buddy/base_wave.webp" alt="">버디 케어</button>
 </nav>
 
 <main>
@@ -597,45 +525,6 @@ pre.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(
 </section>
 
 <!-- ADMIN -->
-<section class="view" id="v-buddy" hidden>
-  <div class="head">
-    <button class="back" data-go="home" type="button">← 홈으로</button>
-    <span class="eyebrow">버디 케어</span>
-    <h1><span id="bdName">버디</span>와 함께하는 시간</h1>
-    <p>탐구하다 지칠 때 잠깐 들러 밥도 주고, 씻겨 주고, 같이 놀아 주세요. 버디를 누르면 쓰다듬을 수 있어요.</p>
-  </div>
-  <div class="bd-layout">
-    <div class="bd-stage glass" id="bdStage">
-      <div class="bd-sky" aria-hidden="true"></div>
-      <div class="bd-say" id="bdSay" role="status">안녕! 오늘도 탐구하러 왔구나?</div>
-      <button class="bd-pet" id="bdPet" type="button" aria-label="버디 쓰다듬기">
-        <span class="bd-sway"><span class="bd-breath"><span class="bd-body"><img id="bdImg" src="img/buddy/base_front.webp" alt="강아지 버디" draggable="false"></span></span></span>
-      </button>
-      <div class="bd-shadow" aria-hidden="true"></div>
-      <div class="bd-fx" id="bdFx" aria-hidden="true"></div>
-    </div>
-    <div class="bd-side">
-      <div class="panel glass bd-card">
-        <div class="row"><div class="grow"><span class="eyebrow">친밀도</span><h3 class="bd-lv">Lv.<b id="bdLv">1</b> <small id="bdLvName">새로 만난 친구</small></h3></div>
-          <button class="link" type="button" id="bdRename">이름 바꾸기</button></div>
-        <button class="bd-wear" type="button" id="bdWear"><img id="bdWearImg" src="img/buddy/cos_front.webp" alt=""><span><b>옷 입히기</b><small id="bdWearNow">지금: 기본 (옷 없음)</small></span><i aria-hidden="true">›</i></button>
-        <div class="bd-xp"><i id="bdXp"></i></div><p class="caption" id="bdXpText"></p>
-        <div class="bd-stats">
-          <div class="bd-stat" data-k="full"><span>배부름</span><div class="bd-bar"><i></i></div><b>0</b></div>
-          <div class="bd-stat" data-k="clean"><span>청결</span><div class="bd-bar"><i></i></div><b>0</b></div>
-          <div class="bd-stat" data-k="joy"><span>즐거움</span><div class="bd-bar"><i></i></div><b>0</b></div>
-        </div>
-      </div>
-      <div class="bd-acts">
-        <button class="bd-act" type="button" data-act="feed"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4"/></svg><b>밥주기</b><small>개껌 냠냠 · 배부름 +25</small></button>
-        <button class="bd-act" type="button" data-act="bath"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><circle cx="15" cy="6" r="1.5"/><circle cx="19" cy="4" r="1"/></svg><b>목욕하기</b><small>보글보글 · 청결 +35</small></button>
-        <button class="bd-act" type="button" data-act="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="9" rx="1"/><path d="M3 15h18M8 11v4M14 15v5M12 11V7l-2-3h4l-2 3"/></svg><b>놀아주기</b><small>담벼락 타기 · 즐거움 +25</small></button>
-      </div>
-      <p class="caption bd-note">버디의 상태는 내 계정으로 이 기기에 저장되고, 1분마다 배부름·청결·즐거움이 1씩 줄어들어요(최저 10).</p>
-    </div>
-  </div>
-</section>
-
 <section class="view" id="v-admin" hidden>
   <div class="head">
     <button class="back" data-go="home" type="button">← 홈 화면으로 이동</button>
@@ -916,15 +805,15 @@ async function afterLogin(){
     currentTab='login';document.body.dataset.tab='login';$$('.view').forEach(v=>v.hidden=v.id!=='v-login');setTimeout(()=>$('#l-sid').focus(),50);return}
   USER={id:session.user.id,email:session.user.email,sid:PROFILE.student_id,nick:PROFILE.nickname,teacher:PROFILE.role==='teacher'};
   $('#authBox').hidden=false;$('#profileForm').hidden=true;
-  updateUserChip();loadClinicUser();loadLibrary();bdLoad();bdDirtApply();
+  updateUserChip();loadClinicUser();loadLibrary();
   const t=pendingTab&&pendingTab!=='login'?pendingTab:(location.hash.slice(1)||'home');pendingTab=null;
   history.replaceState(null,'',location.pathname+'#'+(TABS.includes(t)&&t!=='login'?t:'home'));show(location.hash.slice(1));
 }
 let USER_TMP=null;
-function updateUserChip(){const c=$('#uchip');if(!c)return;const on=USER&&!USER._incomplete;c.hidden=!on;$('#buddyBtn').hidden=!on;if(!on)return;
+function updateUserChip(){const c=$('#uchip');if(!c)return;const on=USER&&!USER._incomplete;c.hidden=!on;if(!on)return;
   c.innerHTML=(USER.teacher?`<button type="button" class="t-btn tadmin" data-go="admin">교사 관리</button>`:'')+`<span>${esc(USER.sid)} · ${esc(USER.nick)}</span><button type="button" class="t-btn" id="logoutBtn">로그아웃</button>`;
   $('#logoutBtn').onclick=async()=>{await sb.auth.signOut()}}
-function onSignedOut(){BD=null;try{localStorage.removeItem('ytlab:petdirt')}catch{}if(window.petCursorDirt)window.petCursorDirt(100);USER=null;PROFILE=null;resetAna(false);rounds=[];renderTimeline();updateUserChip();$('#authBox').hidden=false;$('#profileForm').hidden=true;$('#a-pw').value='';history.replaceState(null,'',location.pathname+'#login');show('login')}
+function onSignedOut(){USER=null;PROFILE=null;resetAna(false);rounds=[];renderTimeline();updateUserChip();$('#authBox').hidden=false;$('#profileForm').hidden=true;$('#a-pw').value='';history.replaceState(null,'',location.pathname+'#login');show('login')}
 
 function getPid(){let p=store.get(ck('pid'),'');if(!p){p='p'+Date.now().toString(36);store.set(ck('pid'),p)}return p}
 function newPid(){const p='p'+Date.now().toString(36);store.set(ck('pid'),p);return p}
@@ -977,7 +866,7 @@ $('#recCsv').onclick=()=>{const list=recFiltered();const q=v=>'"'+String(v??'').
   download(`학생설계기록_${new Date().toISOString().slice(0,10)}.csv`,csv,'text/csv;charset=utf-8')};
 
 let currentTab='home';
-const TABS=['login','home','lib','ana','cli','admin','buddy'];
+const TABS=['login','home','lib','ana','cli','admin'];
 function go(tab){
   if(tab==='admin'&&!(USER&&USER.teacher)){toast('교사 계정만 들어갈 수 있습니다');return}
   const h='#'+tab;
@@ -993,12 +882,10 @@ function show(tab){
   currentTab=tab;document.body.dataset.tab=tab;
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+tab);
   $$('.seg button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===tab));
-  const names={buddy:' · 버디 케어',login:'',home:'',lib:' · 실험 라이브러리',ana:' · 분석·추론',cli:' · 설계 클리닉',admin:' · 교사'};
+  const names={login:'',home:'',lib:' · 실험 라이브러리',ana:' · 분석·추론',cli:' · 설계 클리닉',admin:' · 교사'};
   document.title='실험 설계 및 추론 도우미'+names[tab];
   if(tab==='lib')renderLib();
   if(tab==='admin'){renderAdmin();loadRecords()}
-  if(tab==='buddy')buddyEnter();else buddyLeave();
-  const bb=$('#buddyBtn');if(bb)bb.setAttribute('aria-current',tab==='buddy');
   if(tab==='login')setTimeout(()=>$('#a-email').focus(),50);
   window.scrollTo(0,0);
 }
@@ -1811,102 +1698,6 @@ $('#admAdd').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+
     vars:(v('a-ind')||v('a-dep')||v('a-ctrl'))?{ind:v('a-ind'),dep:v('a-dep'),ctrl:v('a-ctrl')}:null,
     fusion:v('a-fusion').split('\n').map(l=>l.split(/[:：]/)).filter(a=>a.length>1).map(a=>[a[0].trim(),a.slice(1).join(':').trim()]),q:v('a-q')};
   LIB.custom=(LIB.custom||[]).concat(exp);LIB.approved[exp.id]=true;saveLib();e.target.reset();admCat=exp.cat;renderAdmin();toast('실험을 추가하고 공개했습니다')});
-
-/* ---------- 버디 케어 ---------- */
-/* 옷차림별 그림. dirty: 청결 단계(1: 35~70, 2: 35 미만)에 쓸 그림 */
-const OUTFITS={
-  none:{name:'기본 (옷 없음)',thumb:'base_front',desc:'노란 손수건만 두른 뽀송한 버디',
-    clean:{idle:'base_front',wave:'base_wave',cheer:'happy2',bath:'happy2'},
-    dirty:{idle:'idle',wave:'idle',cheer:'bath',bath:'bath'},
-    acts:['wave','toy','rest']},
-  archer:{name:'궁수 인형옷',thumb:'cos_front',desc:'카우보이 모자와 붉은 망토',
-    clean:{idle:'cos_front',wave:'cos_wave',cheer:'cos_cheer',aim:'cos_aim',bath:'happy2'},
-    dirty:{idle:'arch_idle',wave:'wave',cheer:'cheer',aim:'aim',bath:'bath'},
-    acts:['aim','wave','rest']},
-  pajama:{name:'파자마 인형옷',thumb:'pj_idle',desc:'강아지 귀 모자가 달린 연두색 파자마',
-    clean:{idle:'pj_idle',wave:'pj_wave',cheer:'pj_cheer',bath:'happy2'},
-    dirty:{idle:'pj_idle',wave:'pj_wave',cheer:'pj_cheer',bath:'bath'},
-    acts:['wave','rest']}
-};
-const BD_IMG={feed:'chew',play:'wall',toy:'toy',rest:'cushion'};
-Object.values(BD_IMG).forEach(n=>{const i=new Image();i.src='img/buddy/'+n+'.webp'});
-const BD_RATE={full:1,clean:1,joy:1};          // 몇 분마다 1씩 줄어드는지 (1분에 1)
-const BD_MIN=10;                                // 수치는 10 아래로 내려가지 않음
-const BD_LV=['새로 만난 친구','친해지는 중','단짝 친구','탐구 파트너','전설의 궁수 버디'];
-let BD=null,bdBusy=false,bdIdleT=0,bdPetAt=0;
-const bdDefault=()=>({outfit:'none',name:'버디',full:70,clean:85,joy:70,xp:0,at:Date.now()});
-function bdLoad(){BD=Object.assign(bdDefault(),store.get(ck('buddy'),{}));const mins=(Date.now()-BD.at)/60000;
-  if(!OUTFITS[BD.outfit])BD.outfit='none';
-  for(const k in BD_RATE)BD[k]=Math.max(BD_MIN,Math.min(BD[k],100)-mins/BD_RATE[k]);BD.at=Date.now();bdSave()}
-function bdSave(){BD.at=Date.now();store.set(ck('buddy'),BD)}
-const clamp=v=>Math.max(BD_MIN,Math.min(100,v));
-function bdRender(){if(!BD)return;bdDirtApply();const o=bdOutfit();$('#bdWearNow').textContent='지금: '+o.name;$('#bdImg').alt=BD.outfit==='archer'?'궁수 옷을 입은 강아지 버디':'강아지 버디';$('#bdName').textContent=BD.name;
-  $$('.bd-stat').forEach(el=>{const v=Math.round(BD[el.dataset.k]);$('i',el).style.width=v+'%';$('b',el).textContent=v;el.classList.toggle('low',v<30)});
-  const lv=Math.floor(BD.xp/60)+1,into=BD.xp%60;$('#bdLv').textContent=lv;$('#bdLvName').textContent=BD_LV[Math.min(lv-1,BD_LV.length-1)];
-  $('#bdXp').style.width=(into/60*100)+'%';$('#bdXpText').textContent=`다음 단계까지 ${60-into}점 · 돌봐 주거나 쓰다듬으면 올라가요`}
-let bdPose='idle';
-const bdOutfit=()=>OUTFITS[(BD&&BD.outfit)||'none']||OUTFITS.none;
-function bdLevel(){if(!BD)return 0;const c=Math.round(BD.clean);return c<35?2:(c<=70?1:0)}
-[1,2].forEach(l=>Object.values(OUTFITS).forEach(o=>Object.values(o.dirty).forEach(k=>{const i=new Image();i.src=`img/buddy/d${l}_${k}.webp`})));
-Object.values(OUTFITS).forEach(o=>Object.values(o.clean).forEach(n=>{const i=new Image();i.src='img/buddy/'+n+'.webp'}));
-function bdSrc(key,lv){lv=lv==null?bdLevel():lv;const o=bdOutfit();if(BD_IMG[key])return'img/buddy/'+BD_IMG[key]+'.webp';
-  if(!o.clean[key])key='idle';return lv&&o.dirty[key]?`img/buddy/d${lv}_${o.dirty[key]}.webp`:'img/buddy/'+o.clean[key]+'.webp'}
-function bdDirtApply(){if(!BD)return;const c=Math.round(BD.clean);
-  try{localStorage.setItem('ytlab:petdirt',String(c))}catch{}
-  if(window.petCursorDirt)window.petCursorDirt(c);
-  const im=$('#bdImg');if(im&&currentTab==='buddy'&&!bdBusy){const src=bdSrc(bdPose);if(im.getAttribute('src')!==src)im.src=src}}
-function bdMask(){}
-function bdSay(t){const b=$('#bdSay');b.textContent=t;b.style.animation='none';void b.offsetWidth;b.style.animation=''}
-function bdImg(key,lv){const im=$('#bdImg'),src=bdSrc(key,lv);bdPose=key;if(im.getAttribute('src')===src)return;im.classList.add('swap');setTimeout(()=>{im.src=src;im.classList.remove('swap')},170)}
-function bdStage(cls,ms){const st=$('#bdStage');st.classList.remove('hop','wiggle','climb','busy');void st.offsetWidth;if(cls)cls.split(' ').forEach(c=>st.classList.add(c));if(ms)setTimeout(()=>st.classList.remove(...cls.split(' ')),ms)}
-function fx(type,n){const box=$('#bdFx'),W=box.clientWidth,H=box.clientHeight;
-  for(let i=0;i<n;i++){const e=document.createElement('i');const cx=W/2+(Math.random()-.5)*W*.45,cy=H*.55+(Math.random()-.5)*H*.25;
-    if(type==='heart'){e.className='fx-heart';e.style.left=cx+'px';e.style.top=cy+'px';e.style.animationDelay=(i*.12)+'s'}
-    else if(type==='bub'){const sz=10+Math.random()*26;e.className='fx-bub';e.style.width=e.style.height=sz+'px';e.style.left=(W/2+(Math.random()-.5)*W*.55)+'px';e.style.top=(H*.62+Math.random()*H*.2)+'px';e.style.setProperty('--dx',((Math.random()-.5)*60)+'px');e.style.animationDelay=(Math.random()*1.6)+'s'}
-    else if(type==='crumb'){e.className='fx-crumb';e.style.left=(W/2+(Math.random()-.5)*80)+'px';e.style.top=(H*.55)+'px';e.style.setProperty('--dx',((Math.random()-.5)*90)+'px');e.style.animationDelay=(Math.random()*1.5)+'s'}
-    else{e.className='fx-word';e.textContent=type;e.style.left=(cx-20)+'px';e.style.top=(cy-40)+'px';e.style.animationDelay=(i*.35)+'s'}
-    box.appendChild(e);setTimeout(()=>e.remove(),4200)}}
-function bdMood(){const low=['full','clean','joy'].filter(k=>BD[k]<30);
-  if(low.includes('full'))return'배가 꼬르륵… 개껌 하나만 줄래?';if(low.includes('clean'))return'몸이 너무 꼬질꼬질해… 목욕하고 싶어!';if(BD.clean<35)return'너무 꼬질꼬질해서 털이 엉켰어… 목욕 시켜 줘!';if(BD.clean<=70)return'어디서 묻었지? 얼룩이 생겼어. 씻겨 줄래?';if(low.includes('joy'))return'심심해… 담벼락 타러 가자!';
-  return['오늘 실험은 어땠어? 같이 추론해 보자!','변인 통제, 잊지 않았지?','활 연습 중이야. 가설도 과녁처럼 정확하게!','네가 와서 기분 좋아!','나를 눌러서 쓰다듬어 줘'][Math.floor(Math.random()*5)]}
-function bdIdleLoop(){clearTimeout(bdIdleT);bdIdleT=setTimeout(()=>{if(currentTab!=='buddy')return;if(!bdBusy){const r=Math.random();
-    const acts=bdOutfit().acts;
-    if(r<.3&&acts.includes('aim')){bdImg('aim');bdSay('활 쏘기 연습! 과녁 한가운데…');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2200)}
-    else if(r<.3&&acts.includes('toy')){bdImg('toy');bdSay('물고기 인형 앙앙!');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2200)}
-    else if(r<.5){bdImg('wave');setTimeout(()=>{if(!bdBusy)bdImg('idle')},1600)}
-    else if(r<.7&&['full','clean','joy'].every(k=>BD[k]>=80)){bdImg('rest');bdSay('배부르고 깨끗하고… 방석에서 쉬어야지');setTimeout(()=>{if(!bdBusy)bdImg('idle')},2600)}
-    else bdSay(bdMood())}
-  bdIdleLoop()},9000+Math.random()*6000)}
-function buddyEnter(){if(!USER||USER._incomplete)return;bdMask($('#bdImg').getAttribute('src'));bdLoad();bdRender();bdImg('wave');bdStage('hop',600);bdSay(`${BD.name}: `+(['full','clean','joy'].some(k=>BD[k]<30)?bdMood():'왔구나! 보고 싶었어!'));setTimeout(()=>{if(!bdBusy)bdImg('idle')},1600);bdIdleLoop()}
-function buddyLeave(){clearTimeout(bdIdleT)}
-async function bdAct(kind){if(bdBusy||!BD)return;
-  const add={feed:['full',25],bath:['clean',35],play:['joy',25]}[kind];
-  if(BD[add[0]]>=95){bdSay(kind==='feed'?'배불러서 더는 못 먹겠어!':kind==='bath'?'벌써 반짝반짝해!':'조금 쉬었다 놀자, 헥헥');bdStage('wiggle',1400);return}
-  bdBusy=true;$$('.bd-act').forEach(b=>b.disabled=true);
-  if(kind==='feed'){bdImg('feed');bdSay('냠냠 쩝쩝… 개껌 최고!');bdStage('busy');fx('crumb',14);fx('냠',3)}
-  if(kind==='bath'){bdImg('bath');bdSay(bdLevel()?'꼬질꼬질한 얼룩을 싹싹 문질러요~':'보글보글~ 거품 목욕 좋아!');bdStage('wiggle');fx('bub',26);if(bdLevel())setTimeout(()=>{fx('bub',18);bdImg('bath',0);bdSay('얼룩이 싹 지워졌어! 뽀득뽀득~');if(window.petCursorDirt)window.petCursorDirt(100)},1500)}
-  if(kind==='play'){bdImg('play');bdSay('영차영차! 담 너머엔 뭐가 있을까?');bdStage('climb');fx('영차',3)}
-  await new Promise(r=>setTimeout(r,2900));
-  BD[add[0]]=clamp(BD[add[0]]+add[1]);if(kind==='bath')BD.clean=Math.max(BD.clean,85);if(kind==='play'){BD.full=clamp(BD.full-5);BD.clean=clamp(BD.clean-8)}if(kind==='bath')BD.joy=clamp(BD.joy+5);
-  BD.xp+=6;const lvBefore=Math.floor((BD.xp-6)/60);bdSave();bdRender();
-  bdStage('hop',600);bdImg('cheer');fx('heart',6);
-  if(Math.floor(BD.xp/60)>lvBefore){bdSay(`야호! 친밀도 Lv.${Math.floor(BD.xp/60)+1} 달성! 우리 이제 「${BD_LV[Math.min(Math.floor(BD.xp/60),BD_LV.length-1)]}」야!`);fx('heart',10)}
-  else bdSay({feed:'잘 먹었습니다! 힘이 솟아!',bath:'뽀송뽀송해졌어. 고마워!',play:'재밌었다! 또 놀자!'}[kind]);
-  setTimeout(()=>{bdImg('idle');bdStage('',0);bdBusy=false;$$('.bd-act').forEach(b=>b.disabled=false)},1500)}
-$$('.bd-act').forEach(b=>b.onclick=()=>bdAct(b.dataset.act));
-$('#bdPet').onclick=()=>{if(bdBusy||!BD)return;fx('heart',3);bdStage('hop',500);
-  if(Date.now()-bdPetAt>2500){bdPetAt=Date.now();BD.xp+=1;BD.joy=clamp(BD.joy+2);bdSave();bdRender()}
-  bdImg('wave');bdSay(['헤헤, 간지러워!','더 쓰다듬어 줘~','기분 최고야!','멍!'][Math.floor(Math.random()*4)]);setTimeout(()=>{if(!bdBusy)bdImg('idle')},1200)};
-$('#bdWear').onclick=()=>{if(!BD||bdBusy)return;
-  modal(`<h3>옷 입히기</h3><p class="sub">고른 옷은 버디 케어 화면의 모든 모습에 적용됩니다. 목욕할 때는 잠깐 벗어요.</p>
-  <div class="wardrobe">${Object.entries(OUTFITS).map(([k,o])=>`<button type="button" class="wcard" data-outfit="${k}" aria-pressed="${BD.outfit===k}"><img src="img/buddy/${o.thumb}.webp" alt=""><b>${o.name}</b><small>${o.desc}</small>${BD.outfit===k?'<em>입는 중</em>':''}</button>`).join('')}</div>
-  <div class="row"><button class="btn quiet" data-close>닫기</button></div>`,(sc,close)=>{
-    $$('[data-outfit]',sc).forEach(b=>b.onclick=()=>{const k=b.dataset.outfit;close();if(k===BD.outfit)return;
-      BD.outfit=k;bdSave();bdRender();bdStage('hop wiggle',1400);fx('heart',5);bdImg(k==='archer'?'cheer':'wave');
-      bdSay({none:'옷을 벗었어! 가볍고 시원해~',archer:'짠! 궁수 버디 출동!',pajama:'포근포근 잠옷이다~ 하암, 졸려…'}[k]||'어때, 잘 어울려?');setTimeout(()=>{if(!bdBusy)bdImg('idle')},1600)})})};
-$('#bdRename').onclick=()=>{if(!BD)return;modal(`<h3>버디 이름 바꾸기</h3><form id="bnForm" class="row"><input class="input grow" id="bnIn" maxlength="10" value="${esc(BD.name)}" aria-label="버디 이름"><button class="btn">저장</button></form>`,(sc,close)=>{const i=$('#bnIn');i.select();
-  $('#bnForm').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;BD.name=v;bdSave();bdRender();close();bdSay(`좋아, 이제 내 이름은 ${v}야!`)}})};
-setInterval(()=>{if(USER&&!USER._incomplete&&BD&&!bdBusy){bdLoad();if(currentTab==='buddy')bdRender();else bdDirtApply()}},60000);
 
 /* ---------- 시작 ---------- */
 $('#stageChips').innerHTML=STAGES.map((n,i)=>`<button class="chip" type="button" data-sp="${i+1}" aria-pressed="${i===0}">${i+1} ${n}</button>`).join('');
