@@ -349,6 +349,133 @@ pre.code{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(
 .warnbox{border-radius:14px;padding:12px 14px;font-size:13.5px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);animation:rise .3s ease}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style id="theme-c">
+:root{
+  --ink:#1B2140; --ink2:#4B5375; --ink3:#666C8F; --line:#E3E6F3;
+  --glass:#FFFFFF; --glass-strong:#FFFFFF; --glass-line:transparent; --field:#FFFFFF; --shadow:rgba(36,67,224,.10);
+  --home-bg:#F4F6FF; --home-ac:#2443E0; --home-soft:#E3E8FF;
+  --lib-bg:#F4F6FF;  --lib-ac:#2443E0;  --lib-soft:#E3E8FF; --lib-edge:#1A33B0;
+  --ana-bg:#F0FBF5;  --ana-ac:#0B7A55;  --ana-soft:#DFF7EA; --ana-edge:#A8E6C4; --ana-ic:#0E9F6E;
+  --cli-bg:#FFF7F1;  --cli-ac:#B5480C;  --cli-soft:#FFEBDD; --cli-edge:#FFC9A6; --cli-ic:#F26A1B;
+  --ok:#0E8A5F; --warn:#A86A12; --bad:#D03A3A;
+  --display:"Jua",var(--font); --dw:400; --dls:0;
+  --r-lg:26px; --r-md:20px; --r-sm:14px; --press:4px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#EEF0FA; --ink2:#B6BBD6; --ink3:#8F95B5; --line:rgba(255,255,255,.10);
+  --glass:#171B33; --glass-strong:#1E2340; --glass-line:transparent; --field:#12162B; --shadow:rgba(0,0,0,.40);
+  --home-bg:#0D1024; --home-ac:#8EA2FF; --home-soft:#232B5C;
+  --lib-bg:#0D1024;  --lib-ac:#8EA2FF;  --lib-soft:#232B5C; --lib-edge:#5A6FE0;
+  --ana-bg:#0A1913;  --ana-ac:#5FD3A0;  --ana-soft:#143A2B; --ana-edge:#1F5A43; --ana-ic:#2FA877;
+  --cli-bg:#1A100A;  --cli-ac:#FF9E66;  --cli-soft:#44261A; --cli-edge:#6A3A22; --cli-ic:#E0702E;
+  --ok:#4FD39A; --warn:#F2B84B; --bad:#FF7A7A; color-scheme:dark;}}
+
+/* ===== 시안 C 레이어: 기존 class 이름은 그대로, 모양만 덮어씀 ===== */
+.ambient{display:none}
+body{background:var(--bg);font-size:15.5px}
+.glass{background:var(--glass);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:0 10px 30px var(--shadow)}
+
+/* 상단 메뉴 */
+.top{padding:8px 8px 8px 20px;box-shadow:0 6px 20px var(--shadow)}
+.brand{font-family:var(--display);font-weight:var(--dw);font-size:19px;color:var(--ac);letter-spacing:var(--dls)}
+.brand i{background:var(--ac);border-radius:9px;width:26px;height:26px}
+.seg{background:transparent;gap:4px}
+.seg button{font-size:14.5px;font-weight:700;padding:9px 16px}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-current="true"]{background:var(--ac);color:var(--bg);box-shadow:none}
+.uchip{border-left:0}
+
+/* 제목 */
+.hero h1,.head h1,.lcard h1,.fcard h2,.exp h2,.modal h3,.shinfo h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls)}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.2}
+.hero h1 em,.lcard h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ac)}
+.hero p{font-size:17px}
+.head h1{font-size:clamp(28px,4.2vw,40px)}
+.eyebrow{letter-spacing:.02em;font-size:13px}
+.back{border:2px solid var(--line);background:var(--glass-strong);font-weight:700}
+.lmark{background:var(--ac);border-radius:18px}
+
+/* 홈 기능 카드 */
+.cards{gap:20px}
+.fcard{border:0;border-radius:var(--r-lg);padding:26px 24px 24px;gap:12px;box-shadow:0 var(--press) 0 var(--cedge),0 12px 28px -14px var(--shadow)}
+.fcard::before{opacity:1}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 calc(var(--press) + 3px) 0 var(--cedge),0 18px 34px -14px var(--shadow)}
+.fcard .ic{border-radius:16px;background:var(--cic);color:#fff}
+.fcard h2{font-size:25px}
+.fcard .tag{letter-spacing:.02em}
+.fcard .go{justify-self:start;margin-top:8px;padding:11px 18px;border-radius:var(--r-sm);font-weight:800;font-size:14.5px;background:var(--cac);color:var(--cgo)}
+.fcard.f1{--cbg:var(--lib-soft);--cac:var(--lib-ac);--cedge:var(--lib-edge);--cic:var(--lib-ac);--cgo:var(--lib-bg)}
+.fcard.f2{--cbg:var(--ana-soft);--cac:var(--ana-ac);--cedge:var(--ana-edge);--cic:var(--ana-ic);--cgo:var(--ana-bg)}
+.fcard.f3{--cbg:var(--cli-soft);--cac:var(--cli-ac);--cedge:var(--cli-edge);--cic:var(--cli-ic);--cgo:var(--cli-bg)}
+.fcard p,.fcard ul{color:var(--ink2)}
+
+/* 패널 · 입력 */
+.panel{border-radius:var(--r-lg);padding:26px 28px}
+.input,textarea.input,select.input{border:2px solid var(--line);border-radius:var(--r-sm);background:var(--field)}
+.input:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--soft)}
+label.f{font-weight:700}
+.keybar{border-radius:var(--r-md)}
+
+/* 버튼 */
+.btn{border-radius:var(--r-sm);font-weight:800;padding:11px 20px;box-shadow:0 var(--press) 0 color-mix(in srgb,var(--ac) 65%,#000)}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(var(--press));box-shadow:none}
+.btn.ghost,.btn.quiet{background:var(--glass-strong);color:var(--ink);border:2px solid var(--line);box-shadow:0 var(--press) 0 var(--line)}
+.btn.ghost{color:var(--ac)}
+.btn.sm{padding:8px 14px;font-size:13.5px}
+.btn[disabled]{box-shadow:none}
+.ghbtn{box-shadow:0 var(--press) 0 #0d1117}
+.chip{border:2px solid var(--line);font-weight:700;box-shadow:0 var(--press) 0 var(--line)}
+.chip[aria-pressed="true"]{box-shadow:0 var(--press) 0 color-mix(in srgb,var(--ac) 65%,#000)}
+.atabs{background:var(--soft)}
+.atabs button[aria-selected="true"]{background:var(--ac);color:var(--bg)}
+
+/* 모드 선택 · 첨부 */
+.mode button{border:2px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.mode button[aria-pressed="true"]{border-color:var(--ac);background:var(--soft)}
+.drop{border:2px dashed color-mix(in srgb,var(--ac) 45%,transparent);border-radius:var(--r-md);padding:22px}
+.radio{border:2px solid var(--line);border-radius:var(--r-sm)}
+
+/* 추론 단계 */
+.stabs{background:transparent;padding:4px 0;gap:8px}
+.stabs button{padding:6px 2px;gap:4px;border-radius:var(--r-sm)}
+.stabs button:hover{background:var(--soft)}
+.stabs button b{width:40px;height:40px;font-size:15px;font-weight:800;background:var(--line);color:var(--ink2)}
+.stabs button span{font-size:13.5px;font-weight:800}
+.stabs button[aria-selected="true"]{background:transparent;box-shadow:none;color:var(--ac)}
+.stabs button[aria-selected="true"] b{background:var(--ac);color:var(--bg);box-shadow:0 0 0 5px var(--soft)}
+.stabs button.pass b{background:var(--ok);color:#fff;font-size:0}
+.stabs button.pass b::after{content:"✓";font-size:17px}
+.sgoal{background:var(--soft);border-radius:var(--r-md);padding:14px 16px}
+.passbar,.confirm{border-radius:var(--r-md)}
+
+/* 대화 */
+.bub{border-radius:22px;padding:14px 18px;font-size:15px}
+.bub.ai{background:var(--soft);border:0;border-bottom-left-radius:6px}
+.bub.me{border-bottom-right-radius:6px}
+.answer{border-radius:var(--r-md)}
+
+/* 실험 · 클리닉 · 관리 */
+.tbl-wrap{border:2px solid var(--line);border-radius:var(--r-md)}
+.q{border-radius:var(--r-md)}
+.rcard{border:2px solid var(--line);border-radius:var(--r-md)}
+.round-badge{font-weight:800}
+.arow{border:2px solid var(--line);border-radius:var(--r-md)}
+.sumrow{border:2px solid var(--line)}
+.modal{border-radius:28px;background:var(--glass)}
+.lcard{border-radius:30px}
+.toast{background:var(--ink);color:var(--bg);box-shadow:0 10px 30px var(--shadow)}
+
+/* 첫 카드는 꽉 찬 색 블록 */
+.fcard.f1{--cbg:var(--lib-ac);color:var(--lib-bg)}
+.fcard.f1 p,.fcard.f1 ul,.fcard.f1 .tag{color:color-mix(in srgb,var(--lib-bg) 86%,transparent)}
+.fcard.f1 ul li::before{color:var(--lib-bg)}
+.fcard.f1 .ic{background:color-mix(in srgb,var(--lib-bg) 20%,transparent);color:var(--lib-bg)}
+.fcard.f1 .go{background:var(--lib-bg);color:var(--lib-ac)}
+</style>
 </head>
 <body data-tab="home">
 <div class="ambient" aria-hidden="true"></div>
