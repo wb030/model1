@@ -1,0 +1,81 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>시안 C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2443E0}a:hover{color:#1A33B0}
+.tp{border:0;background:none;font-family:inherit;font-size:15px;font-weight:700;color:#4B5375;padding:10px 16px;border-radius:999px;cursor:pointer}
+.cb{border:2px solid #E3E6F3;background:#fff;border-radius:14px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:700;color:#1B2140;box-shadow:0 3px 0 #E3E6F3;cursor:pointer}
+</style>
+</head><body>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F4F6FF;color:#1B2140;min-height:1240px">
+  <header style="max-width:1140px;margin:0 auto;padding:18px 28px 0">
+    <div style="background:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(36,67,224,.08)">
+      <b style="font-family:'Jua',sans-serif;font-size:21px;font-weight:400;color:#2443E0">탐구 도우미</b>
+      <nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:4px;margin-left:auto">
+        <button class="tp" type="button" style="background:#2443E0;color:#fff">홈</button>
+        <button class="tp" type="button">실험 라이브러리</button>
+        <button class="tp" type="button">분석·추론</button>
+        <button class="tp" type="button">설계 클리닉</button>
+      </nav>
+      <span style="width:38px;height:38px;border-radius:50%;background:#FFE3D1;display:grid;place-items:center;font-weight:800;color:#A63E0A">민</span>
+    </div>
+  </header>
+
+  <main style="max-width:1140px;margin:0 auto;padding:40px 28px 60px;display:flex;flex-direction:column;gap:28px">
+    <div style="display:grid;gap:10px">
+      <h1 style="margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:46px;line-height:1.2">오늘은 어떤 실험을 파헤쳐 볼까요?</h1>
+      <p style="margin:0;font-size:16.5px;color:#4B5375;line-height:1.65">자료를 해석하고, 질문에 답하며 추론하고, 내 탐구 계획을 차수별로 다듬어 보세요.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+      <div style="background:#2443E0;color:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 #1A33B0">
+        <div style="width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"></path><path d="M7.5 15h9"></path></svg></div>
+        <h2 style="margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:25px">실험 라이브러리</h2>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:#E3E8FF">선생님이 고른 대표 실험을 분야별로 보고, 실제 자료로 분석을 연습해요.</p>
+        <a href="#" style="margin-top:auto;align-self:flex-start;background:#fff;color:#2443E0;border-radius:14px;padding:11px 18px;font-weight:800;font-size:14.5px;text-decoration:none">실험 보러 가기</a>
+      </div>
+      <div style="background:#DFF7EA;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 #A8E6C4">
+        <div style="width:52px;height:52px;border-radius:16px;background:#0E9F6E;color:#fff;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V4M3 20h18"></path><path d="M6 16l4-5 3 3 6-8"></path></svg></div>
+        <h2 style="margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:25px">분석 · 추론 연습</h2>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:#2F4A3D">사진·PDF·텍스트를 올리면 AI가 함께 읽고, 6단계 질문으로 결론까지 이끌어요.</p>
+        <a href="#" style="margin-top:auto;align-self:flex-start;background:#0B7A55;color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;font-size:14.5px;text-decoration:none">자료 올리기</a>
+      </div>
+      <div style="background:#FFEBDD;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 #FFC9A6">
+        <div style="width:52px;height:52px;border-radius:16px;background:#F26A1B;color:#fff;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h5M8 17h8"></path></svg></div>
+        <h2 style="margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:25px">설계 클리닉</h2>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:#5A3A26">목적·가설·절차를 내면 1차, 2차, 3차 피드백이 쌓이며 계획이 완성돼요.</p>
+        <a href="#" style="margin-top:auto;align-self:flex-start;background:#B5480C;color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;font-size:14.5px;text-decoration:none">계획서 내기</a>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;color:#8A90AD;font-size:12.5px;font-weight:700;padding-top:8px"><span>안쪽 화면 예시 · 분석·추론</span><span style="flex:1;height:2px;border-radius:2px;background:#E3E6F3"></span></div>
+
+    <section style="background:#fff;border-radius:28px;padding:26px 28px;display:grid;gap:20px;box-shadow:0 10px 30px rgba(36,67,224,.08)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <h2 style="margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:28px">중화 반응과 온도 변화</h2>
+        <span style="background:#DFF7EA;color:#0B7A55;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px">2단계 통과</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+        <div style="display:grid;justify-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:50%;background:#0E9F6E;color:#fff;display:grid;place-items:center;font-weight:800">✓</span><b style="font-size:13.5px">관찰</b></div>
+        <div style="display:grid;justify-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:50%;background:#0E9F6E;color:#fff;display:grid;place-items:center;font-weight:800">✓</span><b style="font-size:13.5px">변인</b></div>
+        <div style="display:grid;justify-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:50%;background:#2443E0;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 0 0 5px #DDE3FF">3</span><b style="font-size:13.5px;color:#2443E0">경향</b></div>
+        <div style="display:grid;justify-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:50%;background:#EEF0F8;color:#6B7194;display:grid;place-items:center;font-weight:800">4</span><b style="font-size:13.5px;color:#6B7194">원인</b></div>
+        <div style="display:grid;justify-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:50%;background:#EEF0F8;color:#6B7194;display:grid;place-items:center;font-weight:800">5</span><b style="font-size:13.5px;color:#6B7194">융합</b></div>
+        <div style="display:grid;justify-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:50%;background:#EEF0F8;color:#6B7194;display:grid;place-items:center;font-weight:800">6</span><b style="font-size:13.5px;color:#6B7194">결론</b></div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div style="justify-self:start;max-width:76%;background:#EEF1FF;border-radius:22px 22px 22px 6px;padding:14px 18px;font-size:15px;line-height:1.65">좋아요, 변인을 정확히 찾았어요! 수산화나트륨 수용액을 넣을수록 온도는 어떻게 바뀌었나요? 20 mL 전후를 비교해 보세요.</div>
+        <div style="justify-self:end;max-width:76%;background:#2443E0;color:#fff;border-radius:22px 22px 6px 22px;padding:14px 18px;font-size:15px;line-height:1.65">20 mL까지는 계속 올라가다가 그 뒤로는 조금씩 내려가요.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="cb" type="button">힌트 주세요</button><button class="cb" type="button">잘 모르겠어요</button><button class="cb" type="button">모범 답안 보기</button></div>
+      <div style="display:flex;gap:10px;align-items:flex-end;background:#F4F6FF;border-radius:20px;padding:10px">
+        <label style="flex:1;display:grid;gap:4px;font-size:13px;font-weight:800;color:#4B5375;padding:4px 8px">내 생각
+          <textarea rows="2" placeholder="내 생각을 적어 보세요" style="font-family:inherit;font-size:15px;border:0;background:transparent;padding:4px 0;resize:vertical;color:#1B2140"></textarea>
+        </label>
+        <button type="button" style="border:0;background:#2443E0;color:#fff;border-radius:16px;padding:14px 24px;font-weight:800;font-size:15px;font-family:inherit;box-shadow:0 4px 0 #1A33B0;cursor:pointer">보내기</button>
+      </div>
+    </section>
+  </main>
+</div>
+</body></html>
